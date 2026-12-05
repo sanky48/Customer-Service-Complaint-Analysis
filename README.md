@@ -1,87 +1,121 @@
-# Customer-Service-Complaint-Analysis
-This project analyzes customer service complaint data to identify patterns, trends, and factors affecting response time. The goal is to improve service efficiency by understanding complaint distribution and resolution performance.
+# Customer Service Complaint Analysis
 
-🎯 Objectives
+## Project Overview
 
-- Understand and clean the dataset
-- Analyze complaint types and their frequency
-- Perform city-wise complaint analysis
-- Calculate and evaluate response time
-- Identify significant variables using statistical analysis
-- Visualize insights for better interpretation
+This project explores New York City 311 service request data to understand complaint patterns, geographical distribution, and complaint resolution time.
 
-🛠️ Tools & Technologies
+The analysis uses Python for data cleaning, exploratory data analysis, data visualization, and statistical testing to identify trends in public service complaints.
+
+## Dataset
+
+- **Dataset:** NYC 311 Service Requests
+- **Original dimensions:** 364,558 rows and 53 columns
+- **Key columns:** Created Date, Closed Date, Complaint Type, City, Latitude, Longitude
+- **Source:** NYC 311 Service Requests dataset
+
+The original dataset is not included in this repository.
+
+## Tools and Technologies
 
 - Python
 - Pandas
-- NumPy
 - Matplotlib
-- Seaborn
 - SciPy
+- Jupyter Notebook
 
-📁 Dataset
+## Analysis Performed
 
-The dataset contains information such as:
-Complaint Type
-City
-Created Date
-Closed Date
-Other service-related attributes
+### 1. Data Understanding and Cleaning
 
-⚙️ Steps Performed
-1. Data Understanding
+- Inspected dataset dimensions, columns, and missing values.
+- Identified missing values across the dataset.
+- Removed records with missing Closed Date values.
+- Removed records where Closed Date was earlier than Created Date.
+- Replaced missing City values with "Unknown City".
+- Converted Created Date and Closed Date into datetime format.
 
-- Loaded dataset using Pandas
-- Checked structure, shape, and column names
-- Identified missing values
+After filtering, 294,769 records remained for the resolution-time analysis.
 
-2. Data Cleaning
+**Note:** Records without a Closed Date were excluded. Consequently, unresolved complaints are not represented in the resolution-time calculations.
 
-- Removed records with missing Closed Date
-- Converted date columns to datetime format
-- Handled missing values in City column
+### 2. Complaint Frequency Analysis
 
-3. Feature Engineering
+- Analyzed the frequency of different complaint types.
+- Identified the ten most frequently reported complaint categories.
+- Compared complaint types within New York City.
 
-- Calculated Resolution Time
-- Converted time into seconds for analysis
+The most frequent categories included Blocked Driveway, Illegal Parking, Noise - Street/Sidewalk, and Noise - Commercial.
 
-4. Exploratory Data Analysis (EDA)
+### 3. Geographical Analysis
 
-- Frequency distribution of complaint types
-- City-wise complaint analysis
-- Visualization using bar charts and heatmaps
+- Examined complaint distribution across cities.
+- Created city-wise complaint frequency visualizations.
+- Used scatter plots and hexbin plots to explore complaint concentration in Brooklyn.
+- Used stacked bar charts to compare complaint categories across cities.
 
-5. Time-Based Analysis
+### 4. Resolution-Time Analysis
 
-- Average response time per complaint type
-- Identification of slow and fast complaint categories
+Calculated resolution time using:
 
-6. Statistical Analysis
+`Resolution Time = Closed Date - Created Date`
 
-- Performed Kruskal-Wallis Test
-- Used p-value to determine significance
+Converted the resulting time difference into seconds for numerical analysis.
 
-📈 Key Insights
+Descriptive statistics for the filtered records:
 
-- Certain complaint types occur more frequently than others
-- Complaint distribution varies across cities
-- Response time differs significantly across complaint types
-- Statistical testing confirmed that complaint type has a significant impact on resolution time
+| Metric | Resolution Time |
+|---|---:|
+| Mean | 14,661.77 seconds |
+| Median | 8,409 seconds |
+| Minimum | 61 seconds |
+| Maximum | 2,134,342 seconds |
 
-🧪 Statistical Conclusion
+The analysis also compared average resolution time across complaint types and city-complaint combinations.
 
-- p-value ≈ 0.0
-- Reject Null Hypothesis
-- Complaint Type significantly affects response time
+**Important:** Resolution time measures the time between complaint creation and closure. It does not represent the time taken for the first response.
 
-📊 Visualizations
+### 5. Statistical Analysis
 
-- Bar charts for complaint frequency
-- Stacked bar charts for city-wise comparison
-- Heatmaps for complaint distribution
-- Scatter and hexbin plots for location-based analysis
+Applied the Kruskal–Wallis H test to examine whether resolution-time distributions differed across complaint types.
 
-👨‍💻 Author
+**Test results:**
+- H-statistic: 7,655.37
+- Reported p-value: 0.0 (below the numerical precision displayed by the output)
+
+The result indicates a statistically significant difference in resolution-time distributions among complaint types.
+
+The test does not identify which specific complaint categories differ. Further post-hoc testing would be required for that comparison.
+
+## Key Observations
+
+- Blocked Driveway and Illegal Parking were the most frequently reported complaint categories.
+- Complaint frequency varied across cities.
+- Brooklyn's geographical visualizations showed areas with higher complaint concentrations.
+- Resolution times varied across complaint categories.
+- The Kruskal–Wallis test provided statistical evidence that resolution-time distributions were not identical across complaint types.
+
+## Visualizations
+
+The project includes:
+
+- Missing values frequency plot
+- Complaints per city bar chart
+- Brooklyn complaint concentration scatter plot
+- Brooklyn complaint concentration hexbin plot
+- Complaint type frequency chart
+- New York City complaint type chart
+- City-wise stacked complaint chart
+- Average resolution time by complaint type chart
+
+## Limitations
+
+- The original dataset and analysis source code are not included in the repository.
+- Unresolved complaints were excluded from resolution-time analysis.
+- Resolution time should not be interpreted as first-response time.
+- The Kruskal–Wallis test does not identify which specific complaint categories differ.
+- The analysis identifies patterns and statistical associations, not causal relationships.
+- Complaint counts do not account for differences in city population or service-request exposure.
+
+## Author
 
 Sanket Ainapure
